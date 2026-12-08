@@ -2,7 +2,7 @@
 
 Dec 3, 2026 · Mahmoud Soliman · Status: Draft
 
-Sources: [one-pager](one-pager.md) (Dec 3) and the [PRD](prd.md) (Nov 25), which this spec replaces.
+Sources: [one-pager](one-pager.md) (Dec 3) and the PRD (Nov 25, removed; see git history), which this spec replaces.
 
 ## Summary
 
