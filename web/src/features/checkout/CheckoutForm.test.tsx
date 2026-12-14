@@ -1,9 +1,12 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { renderToString } from 'react-dom/server';
 import { memoryStorage } from '@/api/mock/booking-store';
 import { createMockApi } from '@/api/mock/mock-api';
 import type { HookdApi, TripDetail } from '@/api/types';
 import { renderWithIntl } from '@/test/render';
+import messages from '../../../messages/en.json';
 import { CheckoutForm } from './CheckoutForm';
 
 const now = () => new Date('2027-03-01T10:00:00+02:00');
@@ -58,4 +61,15 @@ test('slot taken shows a way back to results', async () => {
   expect(await screen.findByText('This boat was just booked for that day.')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'See other boats' }))
     .toHaveAttribute('href', '/en/search?city=hurghada&date=2027-03-20&group_size=6');
+});
+
+test('before hydration the form can’t submit natively (contact details would land in the URL)', () => {
+  const html = renderToString(
+    <NextIntlClientProvider locale="en" messages={messages} timeZone="Africa/Cairo">
+      <CheckoutForm trip={trip} query={query} api={api} onDone={vi.fn()} />
+    </NextIntlClientProvider>,
+  );
+  const host = document.createElement('div');
+  host.innerHTML = html;
+  expect(host.querySelector('button[type="submit"]')).toBeDisabled();
 });

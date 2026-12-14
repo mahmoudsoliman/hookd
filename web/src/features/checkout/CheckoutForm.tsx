@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { api as defaultApi } from '@/api';
 import { ApiError } from '@/api/errors';
 import type { HookdApi, TripDetail } from '@/api/types';
@@ -22,6 +22,10 @@ type Props = {
 };
 
 type Field = 'name' | 'mobile' | 'email' | 'policy';
+
+const noSubscribe = () => () => {};
+/** False in the server HTML, true once React runs in the browser. */
+const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false);
 const FIELDS: Field[] = ['name', 'mobile', 'email', 'policy'];
 
 export function CheckoutForm(props: Props) {
@@ -53,6 +57,8 @@ function Form({ trip, query, api = defaultApi, onDone }: Props & { onDone: (url:
   const [apiError, setApiError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const inFlight = useRef(false);
+  // Before hydration a tap would submit natively as a GET, putting name, mobile and email in the URL.
+  const hydrated = useHydrated();
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -174,7 +180,7 @@ function Form({ trip, query, api = defaultApi, onDone }: Props & { onDone: (url:
       <div className="flex flex-col gap-3">
         <button
           type="submit"
-          disabled={submitting}
+          disabled={!hydrated || submitting}
           className={`${buttonClasses({ variant: 'primary', size: 'lg' })} w-full`}
         >
           {submitting ? t('sending') : t('submit')}

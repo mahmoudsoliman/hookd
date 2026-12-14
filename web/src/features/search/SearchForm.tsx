@@ -42,11 +42,13 @@ export function SearchForm({ variant, action, defaults = {}, errors = {}, showCi
   const t = useTranslations('search');
   const id = useId();
   const ids = { city: `${id}-city`, date: `${id}-date`, group: `${id}-group` };
-  const err = {
-    city: errors.city && t(`errors.city.${errors.city}`),
-    date: errors.date && t(`errors.date.${errors.date}`),
-    group: errors.group_size && t(`errors.group_size.${errors.group_size}`),
+  // A missing field is just the gate asking for it (a shared link, a "Change" link): only
+  // values the guest got wrong get a message.
+  const explain = (field: 'city' | 'date' | 'group_size') => {
+    const e = errors[field];
+    return e && e !== 'missing' ? t(`errors.${field}.${e}`) : undefined;
   };
+  const err = { city: explain('city'), date: explain('date'), group: explain('group_size') };
   const hero = variant === 'hero';
 
   return (

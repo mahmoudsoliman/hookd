@@ -7,11 +7,12 @@ function toAsciiDigits(input: string): string {
 }
 
 /**
- * Accepts an Egyptian mobile number however it's typed (+20, 0020, spaces, dashes,
- * Arabic digits) and returns it as '01XXXXXXXXX', or null if it isn't one.
+ * Accepts an Egyptian mobile number however it's typed or pasted (+20, 0020, spaces,
+ * dashes, Arabic digits, invisible direction marks) and returns it as '01XXXXXXXXX', or null if it isn't one.
  */
 export function normalizeEgyptianMobile(input: string): string | null {
-  let digits = toAsciiDigits(input).trim().replace(/[\s\-.()]/g, '');
+  // \p{Cf}: invisible direction marks (LRM, LRE…PDF) that phones add around a pasted number.
+  let digits = toAsciiDigits(input).replace(/\p{Cf}/gu, '').trim().replace(/[\s\-.()]/g, '');
   const international = digits.match(/^(?:\+|00)20(\d+)$/);
   if (international) digits = `0${international[1].replace(/^0/, '')}`;
   return EGYPTIAN_MOBILE.test(digits) ? digits : null;

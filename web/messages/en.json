@@ -77,16 +77,13 @@
     },
     "errors": {
       "city": {
-        "missing": "Choose a destination",
         "invalid": "Choose Hurghada or El Gouna"
       },
       "date": {
-        "missing": "Pick a date",
         "invalid": "Enter a valid date",
         "too_soon": "Pick a date from tomorrow on"
       },
       "group_size": {
-        "missing": "Choose your group size",
         "invalid": "Choose between 1 and 40 guests"
       }
     },

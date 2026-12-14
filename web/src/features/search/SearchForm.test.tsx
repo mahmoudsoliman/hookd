@@ -24,3 +24,12 @@ test('defaults prefill the form', () => {
   expect(screen.getByLabelText('Destination')).toHaveValue('el-gouna');
   expect(screen.getByText('7 guests')).toBeInTheDocument();
 });
+test('a link without date or group shows no errors', () => {
+  renderWithIntl(<SearchForm variant="compact" action="/en/search" errors={{ city: 'missing', date: 'missing', group_size: 'missing' }} />);
+  for (const m of ['Choose a destination', 'Pick a date', 'Choose your group size']) expect(screen.queryByText(m)).toBeNull();
+});
+test('invalid and too-soon values are explained', () => {
+  renderWithIntl(<SearchForm variant="compact" action="/en/search" errors={{ date: 'too_soon', group_size: 'invalid' }} />);
+  expect(screen.getByText('Pick a date from tomorrow on')).toBeInTheDocument();
+  expect(screen.getByText('Choose between 1 and 40 guests')).toBeInTheDocument();
+});
