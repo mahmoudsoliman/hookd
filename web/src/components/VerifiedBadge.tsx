@@ -2,7 +2,11 @@ import { useTranslations } from 'next-intl';
 import { formatTripDate } from '@/lib/time';
 import { ShieldCheckIcon } from './icons';
 
-type Props = { verifiedOn: string | null; variant: 'chip' | 'full' };
+type Props = {
+  /** The check date, or true when only the fact is known (search results); falsy renders nothing. */
+  verifiedOn: string | boolean | null;
+  variant: 'chip' | 'full';
+};
 
 export function VerifiedBadge({ verifiedOn, variant }: Props) {
   const t = useTranslations('badge');
@@ -19,7 +23,7 @@ export function VerifiedBadge({ verifiedOn, variant }: Props) {
   return (
     <p className="flex items-center gap-3 rounded-2xl bg-sky px-4 py-3 text-[15px] font-semibold text-link">
       <ShieldCheckIcon size={22} />
-      <span>{t('verifiedOn', { date: formatTripDate(verifiedOn) })}</span>
+      <span>{verifiedOn === true ? t('verified') : t('verifiedOn', { date: formatTripDate(verifiedOn) })}</span>
     </p>
   );
 }

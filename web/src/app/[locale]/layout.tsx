@@ -24,7 +24,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={jakarta.variable}>
-      <body className="bg-sand text-ink font-sans antialiased">
+      <body className="flex min-h-dvh flex-col bg-sand font-sans text-ink antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

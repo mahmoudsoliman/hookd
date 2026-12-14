@@ -89,6 +89,21 @@
         "missing": "Choose your group size",
         "invalid": "Choose between 1 and 40 guests"
       }
+    },
+    "gate": {
+      "title": "Pick a date and group size to see boats and prices"
+    },
+    "results": {
+      "heading": "{count, plural, one {# boat} other {# boats}} in {city} · {date} · {guests, plural, one {# guest} other {# guests}}",
+      "noneFree": "No boats are free on {date} for {count, plural, one {# guest} other {# guests}}.",
+      "tryNearest": "These dates still have boats:",
+      "tooLarge": "No boat in {city} takes {count, plural, one {# guest} other {# guests}}. Try a smaller group.",
+      "changeSearch": "Change your search"
+    },
+    "card": {
+      "capacity": "Up to {count, plural, one {# guest} other {# guests}}",
+      "duration": "{count, plural, one {# hour} other {# hours}}",
+      "allIn": "all-in"
     }
   },
   "policy": {
@@ -115,5 +130,11 @@
   "badge": {
     "verified": "Hook’d Verified",
     "verifiedOn": "Hook’d Verified · checked on {date}"
+  },
+  "tripType": {
+    "fishing": "Fishing trip",
+    "island": "Snorkeling and island day",
+    "sunset": "Sunset sail",
+    "private_day": "Private day out"
   }
 }
