@@ -192,5 +192,38 @@
     "title": "We couldn’t find that page",
     "body": "The link may be old or mistyped.",
     "home": "Back to Hook’d"
+  },
+  "checkout": {
+    "title": "Request to book",
+    "name": "Full name",
+    "mobile": "Mobile number",
+    "mobileHint": "Egyptian mobile, e.g. 010 1234 5678",
+    "email": "Email",
+    "emailHint": "We’ll send your confirmation here and by SMS",
+    "acceptPolicy": "I accept the cancellation policy",
+    "submit": "Send booking request",
+    "sending": "Sending…",
+    "noPayment": "The owner replies within 12 hours. You won’t pay anything now.",
+    "errors": {
+      "name": "Enter your full name",
+      "mobile": "Enter an Egyptian mobile number starting with 010, 011, 012 or 015",
+      "email": "Enter a valid email",
+      "policy": "Accept the cancellation policy to continue"
+    },
+    "apiErrors": {
+      "slot_unavailable": "This boat was just booked for that day.",
+      "otherBoats": "See other boats",
+      "too_soon": "This departure is now less than 24 hours away.",
+      "otherTime": "Pick another time",
+      "group_too_large": "This boat can’t take a group this size.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "summary": {
+    "label": "Your trip",
+    "guests": "{count, plural, one {# guest} other {# guests}}",
+    "allIn": "all-in",
+    "deposit": "Deposit",
+    "balance": "Balance to the captain on the day"
   }
 }
