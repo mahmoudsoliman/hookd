@@ -1,8 +1,99 @@
 {
   "landing": {
     "hero": {
-      "title": "Book your next day on the Red Sea"
+      "eyebrow": "Fishing · Islands · Sunsets",
+      "title": "Book your next day on the Red Sea",
+      "subtitle": "Verified private boats for fishing, snorkeling, island days and sunset sails. One all-in price in EGP."
+    },
+    "tripTypes": {
+      "label": "Trip types",
+      "fishing": "Fishing trips",
+      "island": "Snorkeling and islands",
+      "sunset": "Sunset sails",
+      "private_day": "Private day out"
+    },
+    "destinations": {
+      "title": "Popular destinations",
+      "viewAll": "View all",
+      "hurghada": "Hurghada",
+      "elGouna": "El Gouna",
+      "giftun": "Giftun Island",
+      "orangeBay": "Orange Bay"
+    },
+    "why": {
+      "verified": {
+        "title": "Hook’d Verified boats",
+        "body": "Our team checks each boat, its safety gear and permits in person, and takes the photos."
+      },
+      "allIn": {
+        "title": "One all-in price",
+        "body": "Fuel, crew and everything listed in one EGP price. Nothing added on the day."
+      },
+      "deposit": {
+        "title": "Protected deposit",
+        "body": "No account needed. Free cancellation up to 72 hours before, full refund if the owner cancels."
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "search": {
+        "title": "Search",
+        "body": "Pick a destination, a date and your group size."
+      },
+      "request": {
+        "title": "Send a request",
+        "body": "Your name, mobile number and email. No account, no password."
+      },
+      "confirm": {
+        "title": "Owner confirms",
+        "body": "Within 12 hours, by SMS and email."
+      },
+      "enjoy": {
+        "title": "Enjoy the day",
+        "body": "Pay the balance to the captain on board, exactly as confirmed."
+      },
+      "manage": "Already booked? Open the link in your SMS or email to see your booking."
+    },
+    "owners": {
+      "title": "Own a boat in Hurghada or El Gouna?",
+      "body": "Get bookings from Egyptian groups, deposits that are actually collected, and a verified badge that builds your name.",
+      "cta": "List your boat"
     }
+  },
+  "search": {
+    "form": {
+      "label": "Find a boat",
+      "destination": "Destination",
+      "date": "Date",
+      "guests": "Guests",
+      "guestCount": "{count, plural, one {# guest} other {# guests}}",
+      "fewer": "Fewer guests",
+      "more": "More guests",
+      "submit": "Search"
+    },
+    "cities": {
+      "hurghada": "Hurghada",
+      "el-gouna": "El Gouna"
+    },
+    "errors": {
+      "city": {
+        "missing": "Choose a destination",
+        "invalid": "Choose Hurghada or El Gouna"
+      },
+      "date": {
+        "missing": "Pick a date",
+        "invalid": "Enter a valid date",
+        "too_soon": "Pick a date from tomorrow on"
+      },
+      "group_size": {
+        "missing": "Choose your group size",
+        "invalid": "Choose between 1 and 40 guests"
+      }
+    }
+  },
+  "policy": {
+    "title": "Cancellation policy",
+    "text": "Free cancellation up to 72 hours before departure: your deposit is refunded in full. If you cancel later or don’t show up, the deposit is kept. If the owner cancels or the port closes for weather, you get a full refund."
   },
   "nav": {
     "main": "Main",

@@ -28,13 +28,13 @@ export function SiteHeader({ variant }: Props) {
 
   return (
     <header className={variant === 'compact' ? 'bg-navy' : 'relative'}>
-      <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-x-10 gap-y-4 px-4 py-[18px] md:px-8">
+      <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-x-4 gap-y-4 px-4 py-[18px] md:gap-x-10 md:px-8">
         <Logo />
         <nav aria-label={t('main')} className="hidden flex-wrap items-center gap-x-9 gap-y-2 text-base font-medium md:flex">
           {links}
         </nav>
         <div className="flex items-center gap-3">
-          <Link href={{ pathname: '/', hash: 'manage' }} className={buttonClasses({ variant: 'primary' })}>
+          <Link href={{ pathname: '/', hash: 'manage' }} className={`${buttonClasses({ variant: 'primary' })} whitespace-nowrap`}>
             {t('manage')}
           </Link>
           <details className="group relative md:hidden">
