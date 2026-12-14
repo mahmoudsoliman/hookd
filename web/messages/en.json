@@ -136,5 +136,61 @@
     "island": "Snorkeling and island day",
     "sunset": "Sunset sail",
     "private_day": "Private day out"
+  },
+  "trip": {
+    "back": "Back to boats in {city}",
+    "unverified": "Owner-attested — not yet checked by Hook’d",
+    "gallery": {
+      "label": "Photos",
+      "showAll": "Show all {count} photos"
+    },
+    "facts": {
+      "length": "Length",
+      "lengthValue": "{meters} m",
+      "capacity": "Capacity",
+      "capacityValue": "Up to {count, plural, one {# guest} other {# guests}}",
+      "crew": "Crew",
+      "crewValue": "{count} crew",
+      "duration": "Duration",
+      "durationValue": "{count, plural, one {# hour} other {# hours}}"
+    },
+    "departures": "Departure times",
+    "meetingPoint": "Meeting point",
+    "openMaps": "Open in Maps",
+    "included": "What’s included",
+    "rules": "Boat rules",
+    "rule": {
+      "children": "Children",
+      "music": "Music",
+      "alcohol": "Alcohol",
+      "smoking": "Smoking"
+    },
+    "panel": {
+      "label": "Book this boat",
+      "allIn": "all-in",
+      "allInStatement": "This price is all-in: fuel, crew and everything listed below. Nothing is added on the day.",
+      "date": "Date",
+      "group": "Group",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "change": "Change",
+      "departure": "Departure time",
+      "tooSoon": "Less than 24 hours away",
+      "deposit": "Deposit",
+      "balance": "{amount} to the captain on the day",
+      "cta": "Request to book",
+      "booked": "This boat is already booked on {date}.",
+      "tooLarge": "This boat takes up to {count, plural, one {# guest} other {# guests}}.",
+      "otherBoats": "See other boats that day",
+      "jump": "Choose a time"
+    },
+    "gate": {
+      "title": "Pick a date and group size to see this boat",
+      "submit": "Show boat"
+    }
+  },
+  "notFound": {
+    "title": "We couldn’t find that page",
+    "body": "The link may be old or mistyped.",
+    "home": "Back to Hook’d"
   }
 }
