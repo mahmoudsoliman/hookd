@@ -225,5 +225,37 @@
     "allIn": "all-in",
     "deposit": "Deposit",
     "balance": "Balance to the captain on the day"
+  },
+  "confirmation": {
+    "reference": "Booking reference",
+    "loading": "Loading your booking…",
+    "requested": {
+      "title": "Waiting for owner — you’ll hear back within {hours} hours",
+      "body": "We’ve sent your request to the owner. You’ll get an SMS at {mobile} and an email at {email} as soon as they answer."
+    },
+    "confirmed": {
+      "title": "Your boat is booked"
+    },
+    "declined": {
+      "title": "The owner couldn’t take this booking",
+      "body": "You haven’t been charged anything.",
+      "otherBoats": "See other boats that day"
+    },
+    "captain": "Your captain",
+    "meetingPoint": "Meeting point",
+    "openMaps": "Open in Maps",
+    "included": "What’s included",
+    "payment": "Payment",
+    "depositPaid": "Deposit paid {amount}",
+    "balanceDue": "Balance due to the captain on the day: {amount}",
+    "notFound": {
+      "title": "We couldn’t find this booking",
+      "body": "Open the link in your SMS or email to see your booking.",
+      "home": "Back to Hook’d"
+    },
+    "error": {
+      "body": "We couldn’t load your booking. Check your connection and try again.",
+      "retry": "Try again"
+    }
   }
 }
