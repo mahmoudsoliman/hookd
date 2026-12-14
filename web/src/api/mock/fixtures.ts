@@ -1,9 +1,10 @@
-import type { City, CityId, Localized, Photo, TripDetail, TripType } from '../types';
+import type { Booking, City, CityId, Localized, Photo, TripDetail, TripType } from '../types';
 
 // Static catalog for the mock API. English only until Arabic ships.
 
 export const DEPOSIT_PERCENT = 20;
 export const FREE_CANCELLATION_HOURS = 72;
+export const REPLY_WINDOW_HOURS = 12;
 
 export const cities: City[] = [
   { id: 'hurghada', name: { en: 'Hurghada' } },
@@ -160,3 +161,27 @@ export const confirmedBlocks: { boat: BoatId; date: string }[] = [
   ]),
   { boat: 'blue-lagoon', date: '2027-03-14' },
 ];
+
+export const DEMO_TOKEN = 'demo-token';
+
+export interface SeedBooking {
+  ref: string;
+  status: Booking['status'];
+  trip_id: string;
+  date: string;
+  departure_time: string;
+  group_size: number;
+  captain: Booking['captain'];
+}
+
+/** Always returned by getBooking with DEMO_TOKEN, one per status the pages show. */
+export const seedBookings: SeedBooking[] = [
+  { ref: 'HK-DEMO1', status: 'requested', trip_id: 'sea-breeze-fishing', date: '2027-03-20', departure_time: '06:00', group_size: 6, captain: null },
+  {
+    ref: 'HK-DEMO2', status: 'confirmed', trip_id: 'nour-giftun', date: '2027-03-27', departure_time: '09:00', group_size: 10,
+    captain: { name: 'Captain Hassan', phone: '+20 100 123 4567' },
+  },
+  { ref: 'HK-DEMO3', status: 'declined', trip_id: 'captain-adel-private', date: '2027-03-12', departure_time: '10:00', group_size: 4, captain: null },
+];
+
+export const seedGuest: Booking['guest'] = { name: 'Mona Adel', mobile: '01012345678', email: 'mona@example.com' };
