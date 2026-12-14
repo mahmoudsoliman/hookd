@@ -3,5 +3,26 @@
     "hero": {
       "title": "Book your next day on the Red Sea"
     }
+  },
+  "nav": {
+    "main": "Main",
+    "menu": "Menu",
+    "fishing": "Fishing trips",
+    "islands": "Island days",
+    "sunset": "Sunset sails",
+    "how": "How it works",
+    "manage": "Manage booking"
+  },
+  "footer": {
+    "label": "Footer",
+    "how": "How it works",
+    "policy": "Cancellation policy",
+    "owners": "For boat owners",
+    "contact": "Contact",
+    "copyright": "© 2026 Hook’d"
+  },
+  "badge": {
+    "verified": "Hook’d Verified",
+    "verifiedOn": "Hook’d Verified · checked on {date}"
   }
 }

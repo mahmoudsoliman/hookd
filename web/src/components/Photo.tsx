@@ -1,0 +1,28 @@
+import Image from 'next/image';
+import type { Photo as PhotoData } from '@/api/types';
+
+type Props = {
+  photo: PhotoData;
+  /** next/image `sizes`, e.g. "(min-width: 768px) 480px, 100vw". */
+  sizes: string;
+  /** Sets the box, including its aspect ratio (e.g. "aspect-[16/10]"). */
+  className?: string;
+  priority?: boolean;
+  loading?: 'lazy' | 'eager';
+};
+
+export function Photo({ photo, sizes, className = '', priority, loading }: Props) {
+  return (
+    <div className={`relative overflow-hidden bg-line ${className}`}>
+      <Image
+        src={photo.url}
+        alt={photo.alt.en}
+        fill
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? undefined : loading}
+        className="object-cover"
+      />
+    </div>
+  );
+}
